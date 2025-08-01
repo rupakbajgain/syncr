@@ -1,13 +1,17 @@
 from flask import Flask,send_file
 from streamlitclone import StreamlitClone
+from nodemanager import NodeManager
 
 app = Flask(__name__, static_folder="../static")
 st = StreamlitClone()
+nm = NodeManager()
 
 @app.route("/", methods=["GET", "POST"])
 def index():
     st.reset()
-    exec(open("src/main.py").read(), {"st": st})
+    nm.reset()
+    scope = {"st": st, "nm": nm}
+    exec(open("src/main.py").read(), scope)
     return f"<html><body>{st.render()}</body></html>"
 
 @app.route('/screenshot/<image_id>')
