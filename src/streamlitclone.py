@@ -1,11 +1,12 @@
-from flask import request
 from io import BytesIO
 
+
 class StreamlitClone:
-    def __init__(self):
+    def __init__(self, form_data=None):
         self.components = []
         self.page_title = "Web App"
         self.memory_images = {}
+        self.form_data = form_data or {}
 
     def reset(self):
         self.components = []
@@ -15,7 +16,7 @@ class StreamlitClone:
 
     def text_input(self, label, key=None):
         key = key or label
-        value = request.form.get(key, "")
+        value = self.form_data.get(key, "")
         self.components.append(f'''
             <label>{label}</label><br>
             <input type="text" name="{key}" value="{value}"><br><br>
